@@ -1,0 +1,36 @@
+name: DevOpsDock
+
+on:
+  push:
+    paths:
+      - "devopsdock/**"
+      - ".github/workflows/devopsdock.yml"
+  pull_request:
+    paths:
+      - "devopsdock/**"
+      - ".github/workflows/devopsdock.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: python -m pip install -r devopsdock/requirements-dev.txt
+
+      - name: Run tests
+        run: python -m pytest devopsdock/tests
+
+      - name: Build Docker image
+        run: docker build --tag devopsdock:ci ./devopsdock

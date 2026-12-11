@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A simple local dashboard for checking DevOpsDock application health."
+    />
+    <title>DevOpsDock | Service health</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/dashboard.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="DevOpsDock dashboard home">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>DevOps<span class="brand-accent">Dock</span></span>
+        </a>
+        <span class="environment"><span class="environment-dot"></span> LOCAL ENVIRONMENT</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">APPLICATION OVERVIEW</p>
+        <h1 id="page-title">Your services, <span>at a glance.</span></h1>
+        <p class="intro-copy">
+          A lightweight health dashboard for your local Docker deployment.
+        </p>
+      </section>
+
+      <section class="dashboard" aria-label="Application status">
+        <article class="card app-card">
+          <div class="card-heading">
+            <div class="icon-box app-icon" aria-hidden="true">⌘</div>
+            <span class="card-label">APPLICATION</span>
+          </div>
+          <h2 id="app-name">DevOpsDock</h2>
+          <p class="muted">Version <span id="app-version">—</span></p>
+          <div class="card-divider"></div>
+          <div class="detail-row">
+            <span class="muted">Environment</span>
+            <span class="detail-value"><span class="mini-dot"></span>Local</span>
+          </div>
+        </article>
+
+        <article class="card health-card">
+          <div class="card-heading">
+            <div class="icon-box health-icon" aria-hidden="true">♥</div>
+            <span class="card-label">APPLICATION HEALTH</span>
+          </div>
+          <div class="health-summary">
+            <span id="health-indicator" class="health-indicator checking"></span>
+            <h2 id="health-status" aria-live="polite">Checking…</h2>
+          </div>
+          <p id="health-message" class="muted">Contacting the health endpoint.</p>
+          <div class="card-divider"></div>
+          <div class="detail-row">
+            <span class="muted">Last health check</span>
+            <time id="last-checked" class="detail-value">—</time>
+          </div>
+        </article>
+
+        <article class="card service-card">
+          <div class="card-heading">
+            <div class="icon-box service-icon" aria-hidden="true">▤</div>
+            <span class="card-label">BACKEND SERVICE</span>
+          </div>
+          <div class="service-row">
+            <div>
+              <h2>FastAPI</h2>
+              <p class="muted">Application API</p>
+            </div>
+            <span id="backend-status" class="service-badge checking">Checking</span>
+          </div>
+          <div class="card-divider"></div>
+          <div class="detail-row">
+            <span class="muted">Health endpoint</span>
+            <code>/api/health</code>
+          </div>
+        </article>
+      </section>
+
+      <section class="actions" aria-label="Dashboard actions">
+        <button id="refresh-button" type="button">
+          <span aria-hidden="true">↻</span>
+          <span>Refresh status</span>
+        </button>
+        <p id="refresh-message" class="refresh-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer>
+        <span><span class="footer-dot"></span> DevOpsDock is running locally</span>
+        <span>Built for learning, deployed with Docker</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  devopsdock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devopsdock:local
+    container_name: devopsdock
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
