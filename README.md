@@ -72,6 +72,10 @@ Tests cover score boundaries, weights, visibility caps, malformed/missing foreca
 
 The local implementation was also checked against PostgreSQL: migrations, idempotent seed, nearby filtering, a live weather request, and a subsequent cache hit.
 
+## DevOpsDock
+
+This repository also includes a standalone, beginner-friendly FastAPI and Docker health dashboard in [`devopsdock\`](devopsdock/README.md). Its Docker Compose configuration is separate from the root PostgreSQL service.
+
 ## Production (Vercel + Render)
 
 Checked-in deploy files:
